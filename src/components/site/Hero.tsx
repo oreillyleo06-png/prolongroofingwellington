@@ -1,12 +1,17 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronDown, Phone, MapPin, Award, Check } from "lucide-react";
-import RoofPlaceholder from "./RoofPlaceholder";
+import heroImage from "@/assets/hero-roof.jpg";
 
 export default function Hero() {
   return (
     <section className="relative h-[100dvh] min-h-[600px] w-full overflow-hidden">
-      <RoofPlaceholder className="absolute inset-0 w-full h-full" label="Wellington roofing specialist Prolong Roofing hero" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
+      <img
+        src={heroImage}
+        alt="Newly installed corrugated metal roof on a Wellington home at sunset by Prolong Roofing"
+        className="absolute inset-0 w-full h-full object-cover"
+        loading="eager"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/50 to-black/30" />
 
       <div className="relative z-10 h-full container-x flex flex-col justify-end pb-20 md:pb-28">
         <div className="max-w-4xl fade-up">

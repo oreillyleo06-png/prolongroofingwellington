@@ -1,3 +1,5 @@
+import cedarImage from "@/assets/roof-cedar.jpg";
+
 const stats = [
   { title: '"No Leaks" Pledge', body: "Every job backed by our core promise. We don't leave until it's done right." },
   { title: "Transparent Pricing", body: "All costs explained before work begins. Zero surprises." },
@@ -23,12 +25,22 @@ export default function WhyChooseUs() {
           ))}
         </div>
 
-        <blockquote className="mt-20 max-w-4xl mx-auto text-center">
-          <p style={{ fontFamily: 'var(--font-serif)' }} className="text-2xl md:text-4xl italic leading-snug text-white">
-            "Our roofers and roofing advisors are friendly, approachable and professional. We talk at your level and walk you through the job."
-          </p>
-          <footer className="mt-6 text-white/60 text-sm tracking-widest uppercase">— Prolong Roofing</footer>
-        </blockquote>
+        <div className="mt-20 grid md:grid-cols-2 gap-10 items-center">
+          <div className="aspect-[4/5] overflow-hidden">
+            <img
+              src={cedarImage}
+              alt="Crisp white metal roof over cedar-clad Wellington garage by Prolong Roofing"
+              className="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-700"
+              loading="lazy"
+            />
+          </div>
+          <blockquote>
+            <p style={{ fontFamily: 'var(--font-serif)' }} className="text-2xl md:text-4xl italic leading-snug text-white">
+              "Our roofers and roofing advisors are friendly, approachable and professional. We talk at your level and walk you through the job."
+            </p>
+            <footer className="mt-6 text-white/60 text-sm tracking-widest uppercase">— Prolong Roofing</footer>
+          </blockquote>
+        </div>
       </div>
     </section>
   );
