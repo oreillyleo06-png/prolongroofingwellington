@@ -1,12 +1,13 @@
 import { Link } from "@tanstack/react-router";
+import logo from "@/assets/prolong-logo.png";
 
 export default function Footer() {
   return (
     <footer className="bg-black text-white">
       <div className="container-x py-16 grid gap-10 md:grid-cols-3">
         <div>
-          <div className="text-xl font-extrabold tracking-tight">PROLONG ROOFING</div>
-          <p className="mt-3 text-white/70 text-sm">Our Pledge: No Leaks.</p>
+          <img src={logo} alt="Prolong Roofing" className="h-14 w-auto" />
+          <p className="mt-4 text-white/70 text-sm">Our Pledge: No Leaks.</p>
           <div className="mt-6 inline-block border border-white px-3 py-1.5 text-xs font-semibold tracking-wider">
             RANZ REGISTERED MEMBER
           </div>
