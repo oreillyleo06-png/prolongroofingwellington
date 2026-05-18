@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X, Phone } from "lucide-react";
+import logo from "@/assets/prolong-logo.png";
 
 const links = [
   { to: "/", label: "Home" },
@@ -21,8 +22,8 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 bg-white border-b border-black">
       <div className="container-x flex items-center justify-between h-16 md:h-20">
-        <Link to="/" className="font-extrabold tracking-tight text-base md:text-lg" onClick={() => setOpen(false)}>
-          PROLONG ROOFING
+        <Link to="/" className="flex items-center" onClick={() => setOpen(false)} aria-label="Prolong Roofing home">
+          <img src={logo} alt="Prolong Roofing" className="h-10 md:h-12 w-auto" />
         </Link>
 
         <nav className="hidden lg:flex items-center gap-8">
