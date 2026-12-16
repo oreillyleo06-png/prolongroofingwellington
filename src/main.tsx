@@ -1,28 +1,24 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import { RouterProvider, createRouter } from "@tanstack/react-router";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { routeTree } from "./routeTree.gen";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import { RouterProvider } from "@tanstack/react-router";
+import { createRouter } from "./router";
 import "./styles.css";
 
-const queryClient = new QueryClient();
-const router = createRouter({
-  routeTree,
-  context: { queryClient },
-  scrollRestoration: true,
-  defaultPreloadStaleTime: 0,
-});
+const router = createRouter();
+const rootEl = document.getElementById("root")!;
 
-declare module "@tanstack/react-router" {
-  interface Register {
-    router: typeof router;
-  }
-}
-
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <QueryClientProvider client={queryClient}>
+// Load the current page's code first, so the pre-rendered HTML is taken over without a flash.
+router.load().then(() => {
+  const app = (
+    <StrictMode>
       <RouterProvider router={router} />
-    </QueryClientProvider>
-  </StrictMode>,
-);
+    </StrictMode>
+  );
+  if (rootEl.firstElementChild) {
+    // Tell the router the page was pre-rendered, so it renders the same structure as the HTML.
+    (router as unknown as { ssr: { manifest: undefined } }).ssr = { manifest: undefined };
+    hydrateRoot(rootEl, app);
+  } else {
+    createRoot(rootEl).render(app);
+  }
+});

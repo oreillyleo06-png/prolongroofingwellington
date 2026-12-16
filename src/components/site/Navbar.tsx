@@ -1,72 +1,88 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X, Phone } from "lucide-react";
-import logo from "@/assets/prolong-logo.png";
+import logo from "@/assets/prolong-logo-white.png";
+import { SITE, telHref } from "@/content/site";
 
 const links = [
-  { to: "/", label: "Home" },
   { to: "/services", label: "Services" },
+  { to: "/gutter-cleaning", label: "Gutter cleaning" },
   { to: "/about", label: "About" },
   { to: "/faq", label: "FAQ" },
   { to: "/contact", label: "Contact" },
-];
+] as const;
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 bg-white border-b border-black">
-      <div className="container-x flex items-center justify-between h-16 md:h-20">
-        <Link to="/" className="flex items-center" onClick={() => setOpen(false)} aria-label="Prolong Roofing home">
-          <img src={logo} alt="Prolong Roofing" className="h-10 md:h-12 w-auto" />
+    <header className="sticky top-0 z-50 bg-ink text-white border-b border-ink-line">
+      <div className="wrap flex items-center justify-between h-16 md:h-[4.5rem]">
+        <Link to="/" onClick={() => setOpen(false)} aria-label="Prolong Roofing home" className="flex items-center">
+          <img src={logo} alt="Prolong Roofing" width={166} height={45} className="h-9 md:h-10 w-auto" />
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-8">
+        <nav aria-label="Main" className="hidden lg:flex items-center gap-7">
           {links.map((l) => (
             <Link
               key={l.to}
               to={l.to}
-              className="text-sm font-medium text-[#111] hover:opacity-60 transition"
-              activeProps={{ className: "text-sm font-semibold underline underline-offset-8" }}
-              activeOptions={{ exact: l.to === "/" }}
+              className="text-[0.95rem] text-mist hover:text-white transition-colors"
+              activeProps={{ className: "!text-white underline underline-offset-[0.45em] decoration-[1.5px]" }}
             >
               {l.label}
             </Link>
           ))}
-          <a href="tel:+6448033359" className="flex items-center gap-2 text-sm font-semibold border border-black px-4 py-2 hover:bg-black hover:text-white transition">
-            <Phone size={14} /> (04) 803 3359
+          <a href={telHref} className="flex items-center gap-2 font-semibold text-white pl-2">
+            <Phone size={16} aria-hidden /> {SITE.phoneDisplay}
           </a>
+          <Link to="/contact" className="btn btn-white !min-h-[2.75rem] !py-2">
+            Get a free quote
+          </Link>
         </nav>
 
-        <button
-          className="lg:hidden p-2 -mr-2"
-          onClick={() => setOpen(!open)}
-          aria-label="Toggle menu"
-        >
-          {open ? <X size={26} /> : <Menu size={26} />}
-        </button>
+        <div className="flex items-center gap-1 lg:hidden">
+          <a href={telHref} className="p-3" aria-label={`Call ${SITE.phoneDisplay}`}>
+            <Phone size={22} aria-hidden />
+          </a>
+          <button
+            type="button"
+            className="p-3 -mr-3"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+          >
+            {open ? <X size={26} aria-hidden /> : <Menu size={26} aria-hidden />}
+          </button>
+        </div>
       </div>
 
       {open && (
-        <div className="fixed inset-0 top-16 bg-black z-50 lg:hidden flex flex-col">
-          <nav className="flex flex-col gap-2 p-8">
+        <div id="mobile-menu" className="fixed inset-0 top-16 bg-ink z-50 lg:hidden overflow-y-auto">
+          <nav aria-label="Mobile" className="wrap flex flex-col py-6">
+            <Link to="/" onClick={() => setOpen(false)} className="text-2xl font-semibold py-4 border-b border-ink-line">
+              Home
+            </Link>
             {links.map((l) => (
               <Link
                 key={l.to}
                 to={l.to}
                 onClick={() => setOpen(false)}
-                className="text-white text-3xl font-bold py-3 border-b border-white/10"
+                className="text-2xl font-semibold py-4 border-b border-ink-line"
               >
                 {l.label}
               </Link>
             ))}
-            <a href="tel:+6448033359" className="mt-8 btn btn-light">
-              <Phone size={18} /> (04) 803 3359
+            <a href={telHref} className="btn btn-white mt-8">
+              <Phone size={18} aria-hidden /> Call Darryl {SITE.phoneDisplay}
             </a>
           </nav>
         </div>

@@ -1,45 +1,54 @@
-import cedarImage from "@/assets/roof-cedar.jpg";
+import cedar1000 from "@/assets/roof-cedar-1000.webp";
+import cedar600 from "@/assets/roof-cedar-600.webp";
 
-const stats = [
-  { title: '"No Leaks" Pledge', body: "Every job backed by our core promise. We don't leave until it's done right." },
-  { title: "Transparent Pricing", body: "All costs explained before work begins. Zero surprises." },
-  { title: "Wellington Experts", body: "We understand the region's microclimates and extreme weather. We roof for real Wellington conditions." },
-  { title: "RANZ Registered", body: "Fully qualified roofers, registered members of the Roof Association of New Zealand." },
+const points = [
+  {
+    title: "The no-leaks pledge",
+    body: "It's the promise behind every job. We don't leave until the roof is right.",
+  },
+  {
+    title: "Costs explained up front",
+    body: "You get a written quote before work starts. If we find something unexpected, we talk to you first.",
+  },
+  {
+    title: "Built for Wellington conditions",
+    body: "Wind, horizontal rain and salt air. We know how roofs here fail, and we build them so they don't.",
+  },
+  {
+    title: "RANZ registered",
+    body: "Qualified roofers and registered members of the Roofing Association of New Zealand.",
+  },
 ];
 
 export default function WhyChooseUs() {
   return (
-    <section className="section-pad bg-black text-white">
-      <div className="container-x">
-        <div className="max-w-3xl mb-14">
-          <p className="text-xs tracking-[0.3em] uppercase text-white/60 mb-4">02 — Why Us</p>
-          <h2 className="h-display text-section text-white">Why Wellington Trusts Prolong Roofing</h2>
+    <section className="band bg-stone" data-reveal>
+      <div className="wrap grid lg:grid-cols-[0.9fr_1.1fr] gap-12 lg:gap-20 items-center">
+        <div className="order-2 lg:order-1">
+          <img
+            src={cedar1000}
+            srcSet={`${cedar600} 600w, ${cedar1000} 1000w`}
+            sizes="(min-width: 1024px) 40vw, 100vw"
+            alt="Pale grey corrugated steel roof on a cedar-clad Wellington garage, installed by Prolong Roofing"
+            width={1000}
+            height={1333}
+            loading="lazy"
+            className="w-full aspect-[4/5] object-cover rounded-[6px]"
+          />
         </div>
-
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/15">
-          {stats.map((s) => (
-            <div key={s.title} className="bg-black p-8 md:p-10">
-              <div className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4">{s.title}</div>
-              <p className="text-white/75 text-[15px] leading-relaxed">{s.body}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-20 grid md:grid-cols-2 gap-10 items-center">
-          <div className="aspect-[4/5] overflow-hidden">
-            <img
-              src={cedarImage}
-              alt="Crisp white metal roof over cedar-clad Wellington garage by Prolong Roofing"
-              className="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-700"
-              loading="lazy"
-            />
-          </div>
-          <blockquote>
-            <p style={{ fontFamily: 'var(--font-serif)' }} className="text-2xl md:text-4xl italic leading-snug text-white">
-              "Our roofers and roofing advisors are friendly, approachable and professional. We talk at your level and walk you through the job."
-            </p>
-            <footer className="mt-6 text-white/60 text-sm tracking-widest uppercase">— Prolong Roofing</footer>
-          </blockquote>
+        <div className="order-1 lg:order-2">
+          <h2 className="t-h2">Why Wellington homeowners call Prolong.</h2>
+          <p className="mt-5 text-muted measure">
+            A small, qualified crew that talks at your level, walks you through the job, and stands behind the work.
+          </p>
+          <dl className="mt-10 grid sm:grid-cols-2 gap-x-10 gap-y-8">
+            {points.map((p) => (
+              <div key={p.title}>
+                <dt className="t-h3 font-semibold">{p.title}</dt>
+                <dd className="mt-2 text-muted">{p.body}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

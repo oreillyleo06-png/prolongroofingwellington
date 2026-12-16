@@ -1,45 +1,74 @@
-import { Link } from "@tanstack/react-router";
-import { ChevronDown, Phone, MapPin, Award, Check } from "lucide-react";
-import heroImage from "@/assets/hero-roof.jpg";
+import { Phone, Check } from "lucide-react";
+import hero1100 from "@/assets/hero-roof-1100.webp";
+import hero640 from "@/assets/hero-roof-640.webp";
+import QuoteForm from "./QuoteForm";
+import { SITE, telHref } from "@/content/site";
+
+const proof = ["RANZ registered member", "Free written quotes", "No hidden costs", "Gutter cleaning plans"];
 
 export default function Hero() {
   return (
-    <section className="relative h-[100dvh] min-h-[600px] w-full overflow-hidden">
-      <img
-        src={heroImage}
-        alt="Newly installed corrugated metal roof on a Wellington home at sunset by Prolong Roofing"
-        className="absolute inset-0 w-full h-full object-cover"
-        loading="eager"
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/50 to-black/30" />
+    <section className="relative bg-ink text-white overflow-hidden">
+      {/* Desktop photo, cut at a roof pitch */}
+      <div className="hidden lg:block absolute inset-y-0 right-0 w-[54%] pitch-left" aria-hidden>
+        <img
+          src={hero1100}
+          srcSet={`${hero640} 640w, ${hero1100} 1100w`}
+          sizes="54vw"
+          alt=""
+          className="h-full w-full object-cover object-[50%_38%]"
+          fetchPriority="high"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/50 via-transparent to-transparent" />
+      </div>
 
-      <div className="relative z-10 h-full container-x flex flex-col justify-end pb-20 md:pb-28">
-        <div className="max-w-4xl fade-up">
-          <p className="text-white/80 text-xs md:text-sm tracking-[0.3em] uppercase mb-5">Wellington · Est. on Trust</p>
-          <h1 className="h-display text-hero text-white">
-            Wellington's Roofing Specialists
-          </h1>
-          <p className="mt-6 text-white/85 text-lg md:text-xl max-w-2xl">
-            <strong className="text-white">Our Pledge — No Leaks.</strong> Trusted workmanship, honest pricing, and zero hidden costs.
+      <div className="relative wrap grid lg:grid-cols-[1fr_minmax(0,27rem)] gap-10 lg:gap-16 items-center pt-12 pb-10 md:pt-16 lg:py-24 lg:min-h-[44rem]">
+        <div className="max-w-[36rem]">
+          <h1 className="t-hero">Roofs built for Wellington weather.</h1>
+          <p className="t-lead mt-6 text-mist">
+            Re-roofing, leak repairs, new roofs and gutter cleaning from RANZ-registered roofers based near the Basin
+            Reserve.
           </p>
+          <p className="mt-4 text-lg font-semibold">Our pledge on every job: no leaks.</p>
 
           <div className="mt-8 flex flex-col sm:flex-row gap-3">
-            <Link to="/contact" className="btn btn-light">Get a Free Quote</Link>
-            <a href="tel:+6448033359" className="btn btn-outline-light">
-              <Phone size={16} /> Call (04) 803 3359
+            <a href={telHref} className="btn btn-white">
+              <Phone size={18} aria-hidden /> Call Darryl {SITE.phoneDisplay}
+            </a>
+            <a href="#quote" className="btn btn-ghost-light lg:hidden">
+              Get a free quote
             </a>
           </div>
 
-          <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-white/85 text-sm">
-            <span className="flex items-center gap-2"><Award size={16} /> RANZ Registered Member</span>
-            <span className="flex items-center gap-2"><Check size={16} /> Quality Guaranteed</span>
-            <span className="flex items-center gap-2"><MapPin size={16} /> Wellington Based</span>
-          </div>
+          <ul className="mt-10 grid grid-cols-2 gap-x-6 gap-y-3 text-[0.98rem]">
+            {proof.map((p) => (
+              <li key={p} className="flex items-start gap-2.5">
+                <Check size={18} className="mt-[0.2rem] flex-none" aria-hidden />
+                {p}
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
 
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 text-white scroll-bounce">
-        <ChevronDown size={28} />
+        {/* Mobile photo */}
+        <div className="lg:hidden -mx-5 md:-mx-8 h-64 sm:h-80 pitch-top" aria-hidden>
+          <img
+            src={hero1100}
+            srcSet={`${hero640} 640w, ${hero1100} 1100w`}
+            sizes="100vw"
+            alt=""
+            className="h-full w-full object-cover object-[50%_40%]"
+            loading="lazy"
+          />
+        </div>
+
+        <div id="quote" className="scroll-mt-24 -mt-24 lg:mt-0 relative">
+          <QuoteForm
+            idPrefix="hero"
+            heading="Get a free quote"
+            intro="Tell Darryl what's going on. He'll get back to you, usually within one working day."
+          />
+        </div>
       </div>
     </section>
   );

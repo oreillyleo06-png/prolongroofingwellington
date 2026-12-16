@@ -1,39 +1,46 @@
 import { Link } from "@tanstack/react-router";
-import logo from "@/assets/prolong-logo.png";
+import logo from "@/assets/prolong-logo-white.png";
+import { SITE, telHref } from "@/content/site";
+
+declare const __BUILD_YEAR__: string;
 
 export default function Footer() {
   return (
-    <footer className="bg-black text-white">
-      <div className="container-x py-16 grid gap-10 md:grid-cols-3">
+    <footer className="bg-ink text-white pb-20 lg:pb-0">
+      <div className="wrap py-14 grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <img src={logo} alt="Prolong Roofing" className="h-14 w-auto" />
-          <p className="mt-4 text-white/70 text-sm">Our Pledge: No Leaks.</p>
-          <div className="mt-6 inline-block border border-white px-3 py-1.5 text-xs font-semibold tracking-wider">
-            RANZ REGISTERED MEMBER
-          </div>
-        </div>
-        <div>
-          <h4 className="text-white text-sm font-semibold tracking-widest uppercase mb-4">Quick Links</h4>
-          <ul className="space-y-2 text-white/80 text-sm">
-            <li><Link to="/services" className="hover:text-white">Services</Link></li>
-            <li><Link to="/about" className="hover:text-white">About</Link></li>
-            <li><Link to="/faq" className="hover:text-white">FAQ</Link></li>
-            <li><Link to="/contact" className="hover:text-white">Contact</Link></li>
-          </ul>
-        </div>
-        <div>
-          <h4 className="text-white text-sm font-semibold tracking-widest uppercase mb-4">Contact</h4>
-          <p className="text-white/80 text-sm">
-            <a href="tel:+6448033359" className="hover:text-white">(04) 803 3359</a><br />
-            PO Box 27573, Mount Cook<br />
-            Wellington 6021, New Zealand
+          <img src={logo} alt="Prolong Roofing" width={166} height={45} className="h-11 w-auto" loading="lazy" />
+          <p className="mt-5 text-mist max-w-xs">
+            Wellington roofers based near the Basin Reserve. Registered members of the Roofing Association of New Zealand.
           </p>
+          <p className="mt-3 font-semibold">Our pledge: no leaks.</p>
+        </div>
+        <nav aria-label="Footer">
+          <h2 className="text-base font-semibold mb-4">Services</h2>
+          <ul className="space-y-2 text-mist">
+            <li><Link to="/services" hash="re-roofing" className="hover:text-white">Re-roofing</Link></li>
+            <li><Link to="/services" hash="roof-repairs" className="hover:text-white">Roof repairs and leaks</Link></li>
+            <li><Link to="/gutter-cleaning" className="hover:text-white">Gutter cleaning</Link></li>
+            <li><Link to="/services" hash="spouting-guttering" className="hover:text-white">Spouting and guttering</Link></li>
+            <li><Link to="/faq" className="hover:text-white">FAQ</Link></li>
+            <li><Link to="/about" className="hover:text-white">About</Link></li>
+          </ul>
+        </nav>
+        <div>
+          <h2 className="text-base font-semibold mb-4">Talk to Darryl</h2>
+          <p className="text-mist">
+            <a href={telHref} className="text-white font-semibold text-lg hover:underline">{SITE.phoneDisplay}</a>
+            <br />
+            {SITE.postal.street}
+            <br />
+            {SITE.postal.locality} {SITE.postal.postcode}
+          </p>
+          <Link to="/contact" className="btn btn-white mt-5">Get a free quote</Link>
         </div>
       </div>
-      <div className="border-t border-white/15">
-        <div className="container-x py-5 text-xs text-white/60 flex flex-wrap gap-2 justify-between">
-          <span>© 2026 Prolong Roofing Ltd · All Rights Reserved</span>
-          <span>Wellington, NZ</span>
+      <div className="border-t border-ink-line">
+        <div className="wrap py-5 text-sm text-mist">
+          © {__BUILD_YEAR__} {SITE.legalName}
         </div>
       </div>
     </footer>

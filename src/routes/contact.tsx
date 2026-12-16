@@ -1,28 +1,53 @@
 import { createFileRoute } from "@tanstack/react-router";
-import Contact from "@/components/site/Contact";
-import { PageHeader } from "./services";
-import { useSeo } from "@/lib/use-seo";
+import { Phone } from "lucide-react";
+import PageHeader from "@/components/site/PageHeader";
+import QuoteForm from "@/components/site/QuoteForm";
+import { SITE, telHref } from "@/content/site";
 
 export const Route = createFileRoute("/contact")({
   component: ContactPage,
 });
 
 function ContactPage() {
-  useSeo({
-    title: "Contact Prolong Roofing Wellington | (04) 803 3359",
-    description:
-      "Get a free, no-obligation roofing quote from Wellington's trusted specialists. Call (04) 803 3359 or send an enquiry.",
-    ogTitle: "Contact Prolong Roofing — Wellington",
-    ogDescription: "Free, no-obligation roofing quotes. Call (04) 803 3359.",
-  });
   return (
     <>
       <PageHeader
-        eyebrow="Contact"
-        title="Free Quotes — No Obligation"
-        sub="Tell us about your roof. We'll come out, take a look, and give you an honest written quote."
+        crumb="Contact"
+        title="Get a free quote."
+        sub="Tell Darryl what's going on with your roof or gutters. He'll come out, take a look, and give you an honest written quote."
       />
-      <Contact />
+      <section className="band bg-paper">
+        <div className="wrap grid lg:grid-cols-[0.8fr_1.2fr] gap-12 lg:gap-20">
+          <div>
+            <h2 className="t-h2">Talk to Darryl.</h2>
+            <p className="mt-5 text-muted measure">
+              Prefer to talk it through? Call and you'll get a straight answer about what your roof needs.
+            </p>
+            <a href={telHref} className="btn btn-ink mt-7">
+              <Phone size={18} aria-hidden /> {SITE.phoneDisplay}
+            </a>
+            <dl className="mt-12 space-y-6">
+              <div>
+                <dt className="font-semibold">Where we're based</dt>
+                <dd className="text-muted mt-1">Near the Basin Reserve, Mount Cook. Working across Wellington.</dd>
+              </div>
+              <div>
+                <dt className="font-semibold">Postal address</dt>
+                <dd className="text-muted mt-1">
+                  {SITE.postal.street}
+                  <br />
+                  {SITE.postal.locality} {SITE.postal.postcode}
+                </dd>
+              </div>
+              <div>
+                <dt className="font-semibold">Reply time</dt>
+                <dd className="text-muted mt-1">Usually within one working day.</dd>
+              </div>
+            </dl>
+          </div>
+          <QuoteForm idPrefix="contact" heading="Send a quote request" tone="plain" />
+        </div>
+      </section>
     </>
   );
 }

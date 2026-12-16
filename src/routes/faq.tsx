@@ -1,30 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
+import PageHeader from "@/components/site/PageHeader";
 import FAQ from "@/components/site/FAQ";
 import CTABanner from "@/components/site/CTABanner";
-import { PageHeader } from "./services";
-import { useSeo } from "@/lib/use-seo";
+import { gutterFaqs, roofFaqs } from "@/content/faqs";
 
 export const Route = createFileRoute("/faq")({
   component: FaqPage,
 });
 
 function FaqPage() {
-  useSeo({
-    title: "Roofing FAQs Wellington | Prolong Roofing",
-    description:
-      "Steel roofing, costs, gutter cleaning, flat roofs, leaks and re-roofing — answers from Wellington's trusted roofing specialists.",
-    ogTitle: "Roofing FAQs — Prolong Roofing Wellington",
-    ogDescription: "Answers to common roofing questions for Wellington homeowners.",
-  });
   return (
     <>
       <PageHeader
-        eyebrow="FAQ"
-        title="Common Roofing Questions"
-        sub="Honest answers from Wellington roofers — covering steel roofs, flat roofs, leaks, costs and more."
+        crumb="FAQ"
+        title="Roofing and gutter questions."
+        sub="Straight answers from Wellington roofers on leaks, costs, steel and flat roofs, and keeping your gutters clear."
       />
-      <FAQ />
-      <CTABanner />
+      <FAQ title="Roofs and repairs." items={roofFaqs} tone="paper" />
+      <FAQ title="Gutters and spouting." items={gutterFaqs} tone="stone" />
+      <CTABanner title="Didn't find your answer?" body="Call Darryl. He'd rather give you a straight answer on the phone than have you guess." />
     </>
   );
 }
