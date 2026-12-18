@@ -1,168 +1,134 @@
-@import "tailwindcss" source(none);
-@source "../src";
-@import "tw-animate-css";
+@import "tailwindcss";
+@import "@fontsource-variable/outfit";
 
-@custom-variant dark (&:is(.dark *));
+/*
+  Prolong Roofing design tokens
+  Warm black and off-white, one geometric family (Outfit), small radii.
+  The one bold move is the roof-pitch edge on the hero photo; everything else stays quiet.
+*/
+@theme {
+  --font-sans: "Outfit Variable", "Outfit", ui-sans-serif, system-ui, sans-serif;
 
-@theme inline {
-  --radius-sm: 2px;
-  --radius-md: 4px;
-  --radius-lg: 6px;
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-ink: var(--ink);
-  --color-bone: var(--bone);
-  --font-display: "Inter", "DM Sans", system-ui, sans-serif;
-  --font-serif: "Cormorant Garamond", Georgia, serif;
-}
-
-:root {
-  --radius: 0.25rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.15 0 0);
-  --ink: oklch(0.15 0 0);
-  --bone: oklch(0.96 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.15 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.15 0 0);
-  --primary: oklch(0.15 0 0);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.96 0 0);
-  --secondary-foreground: oklch(0.15 0 0);
-  --muted: oklch(0.96 0 0);
-  --muted-foreground: oklch(0.45 0 0);
-  --accent: oklch(0.96 0 0);
-  --accent-foreground: oklch(0.15 0 0);
-  --destructive: oklch(0.55 0.22 27);
-  --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.88 0 0);
-  --input: oklch(0.88 0 0);
-  --ring: oklch(0.15 0 0);
-}
-
-.dark {
-  --background: oklch(0.15 0 0);
-  --foreground: oklch(1 0 0);
+  --color-ink: #1a1917;      /* warm black: nav, hero, dark bands */
+  --color-ink-2: #24221f;    /* raised dark panel */
+  --color-ink-line: #3d3a35; /* rules on dark */
+  --color-paper: #f7f6f3;    /* page background */
+  --color-stone: #ebe9e4;    /* alternate light band */
+  --color-line: #d3cfc7;     /* rules on light */
+  --color-body: #22211e;     /* body text on light */
+  --color-muted: #5a564e;    /* secondary text on light */
+  --color-mist: #b9b4aa;     /* secondary text on dark */
+  --color-white: #ffffff;
 }
 
 @layer base {
-  * {
-    border-color: var(--color-border);
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
-  html { scroll-behavior: smooth; }
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
-    font-family: var(--font-display);
-    font-size: 17px;
-    line-height: 1.7;
+    background: var(--color-paper);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem; /* 17px */
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
   h1, h2, h3, h4 {
-    font-family: var(--font-display);
-    letter-spacing: -0.02em;
-    line-height: 1.05;
-    color: var(--ink);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  ::selection { background: var(--color-ink); color: var(--color-white); }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
   }
 }
 
-@layer utilities {
-  .h-display {
-    font-weight: 800;
-    letter-spacing: -0.035em;
-  }
-  .text-hero {
-    font-size: clamp(2.5rem, 7vw, 5rem);
-  }
-  .text-section {
-    font-size: clamp(2rem, 4.5vw, 3.5rem);
-  }
-  .section-pad {
-    padding-top: clamp(4rem, 9vw, 8rem);
-    padding-bottom: clamp(4rem, 9vw, 8rem);
-  }
-  .container-x {
-    max-width: 1280px;
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 76rem;
     margin-inline: auto;
     padding-inline: 1.25rem;
   }
-  @media (min-width: 768px) {
-    .container-x { padding-inline: 2rem; }
-  }
+  @media (min-width: 768px) { .wrap { padding-inline: 2rem; } }
+
+  .band { padding-block: clamp(4rem, 9vw, 7.5rem); }
+
+  /* Type scale (about 1.25 ratio) */
+  .t-hero { font-size: clamp(2.6rem, 6.2vw, 4.6rem); line-height: 1.02; letter-spacing: -0.035em; font-weight: 600; }
+  .t-h2   { font-size: clamp(2rem, 4vw, 3.1rem); letter-spacing: -0.03em; }
+  .t-h3   { font-size: 1.35rem; letter-spacing: -0.015em; }
+  .t-lead { font-size: clamp(1.15rem, 1.6vw, 1.3rem); line-height: 1.55; }
+  .measure { max-width: 38rem; }
+
+  /* Buttons */
   .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 0.95rem 1.5rem;
-    font-weight: 600;
-    font-size: 0.95rem;
-    border-radius: 4px;
-    border: 1px solid transparent;
-    transition: all 0.2s ease;
-    min-height: 48px;
-    cursor: pointer;
-    text-decoration: none;
-    white-space: nowrap;
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+    min-height: 3.25rem; padding: 0.85rem 1.4rem;
+    font-weight: 600; font-size: 1rem; line-height: 1.2;
+    border-radius: 6px; border: 1.5px solid transparent;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+    white-space: nowrap; cursor: pointer;
   }
-  .btn-primary {
-    background: #111;
-    color: #fff;
-    border-color: #111;
+  .btn-ink { background: var(--color-ink); color: var(--color-white); border-color: var(--color-ink); }
+  .btn-ink:hover { background: #000; }
+  .btn-white { background: var(--color-white); color: var(--color-ink); border-color: var(--color-white); }
+  .btn-white:hover { background: var(--color-stone); border-color: var(--color-stone); }
+  .btn-ghost-light { color: var(--color-white); border-color: rgb(255 255 255 / .55); }
+  .btn-ghost-light:hover { border-color: var(--color-white); background: rgb(255 255 255 / .08); }
+  .btn-ghost-dark { color: var(--color-ink); border-color: var(--color-ink); }
+  .btn-ghost-dark:hover { background: var(--color-ink); color: var(--color-white); }
+
+  .link-arrow { font-weight: 600; text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1.5px; }
+  .link-arrow:hover { text-decoration-thickness: 2.5px; }
+
+  /* Form */
+  .field label { display: block; font-size: 0.95rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--color-body); }
+  .field .hint { font-weight: 400; color: var(--color-muted); }
+  .field input, .field select, .field textarea {
+    width: 100%; background: var(--color-white); color: var(--color-body);
+    border: 1.5px solid #8a857b; border-radius: 6px;
+    padding: 0.75rem 0.9rem; font: inherit; font-size: 1rem; line-height: 1.4;
+    transition: border-color .15s ease;
   }
-  .btn-primary:hover {
-    background: #fff;
-    color: #111;
+  .field input, .field select { min-height: 3.1rem; }
+  .field textarea { resize: vertical; min-height: 6.5rem; }
+  .field ::placeholder { color: #6b675f; opacity: 1; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--color-ink); box-shadow: 0 0 0 3px rgb(26 25 23 / .14); }
+
+  /* FAQ (native details, so every answer is in the HTML) */
+  .faq details { border-top: 1px solid var(--color-line); }
+  .faq details:last-child { border-bottom: 1px solid var(--color-line); }
+  .faq summary {
+    list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 1.5rem;
+    padding: 1.25rem 0; font-weight: 600; font-size: 1.15rem; line-height: 1.35;
   }
-  .btn-light {
-    background: #fff;
-    color: #111;
-    border-color: #fff;
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary .sign { flex: none; width: 1.5rem; height: 1.5rem; position: relative; margin-top: 0.1rem; }
+  .faq summary .sign::before, .faq summary .sign::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; background: currentColor;
+    transform: translate(-50%, -50%); transition: transform .2s ease;
   }
-  .btn-light:hover {
-    background: transparent;
-    color: #fff;
-    border-color: #fff;
-  }
-  .btn-outline-light {
-    background: transparent;
-    color: #fff;
-    border-color: #fff;
-  }
-  .btn-outline-light:hover {
-    background: #fff;
-    color: #111;
-  }
-  .scroll-bounce {
-    animation: scrollBounce 2s ease-in-out infinite;
-  }
-  @keyframes scrollBounce {
-    0%, 100% { transform: translateY(0); opacity: 0.7; }
-    50% { transform: translateY(8px); opacity: 1; }
-  }
-  .fade-up {
-    animation: fadeUp 0.7s ease-out both;
-  }
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(16px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+  .faq summary .sign::after { transform: translate(-50%, -50%) rotate(90deg); }
+  .faq details[open] summary .sign::after { transform: translate(-50%, -50%) rotate(0deg); }
+  .faq details p { padding-bottom: 1.4rem; max-width: 42rem; color: var(--color-muted); }
+
+  /* Hero photo cut at a roof pitch (about 26 degrees across the photo's height) */
+  .pitch-left { clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%); }
+  .pitch-top  { clip-path: polygon(0 18%, 100% 0, 100% 100%, 0 100%); }
+
+  /* Subtle reveal: only applied by script to sections below the fold, so no-JS visitors and crawlers see everything. */
+  .reveal-pending { opacity: 0; transform: translateY(14px); }
+  .reveal-in { opacity: 1; transform: none; transition: opacity .6s ease, transform .6s ease; }
 }

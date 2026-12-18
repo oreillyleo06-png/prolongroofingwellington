@@ -2,8 +2,33 @@
   command = "npm run build"
   publish = "dist"
 
-# SPA fallback so /services, /contact, etc. work on refresh and direct links
+[build.environment]
+  NODE_VERSION = "20"
+
+# Every page is pre-rendered (dist/about.html is served at /about), so there's no catch-all
+# rewrite any more. Unknown addresses get the real 404 page instead of the home page.
+
+# wellingtonroofing.co.nz points at this site. Send it to the main address so Google
+# sees one website, not two copies.
 [[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+  from = "https://wellingtonroofing.co.nz/*"
+  to = "https://prolongroofing.co.nz/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.wellingtonroofing.co.nz/*"
+  to = "https://prolongroofing.co.nz/:splat"
+  status = 301
+  force = true
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

@@ -1,54 +1,53 @@
-import { Outlet, createRootRoute, useRouter } from "@tanstack/react-router";
-import type { QueryClient } from "@tanstack/react-query";
+import { Link, Outlet, createRootRoute, useRouterState } from "@tanstack/react-router";
 import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
-
-export interface RouterContext {
-  queryClient: QueryClient;
-}
+import MobileBar from "@/components/site/MobileBar";
+import { usePageMeta, useReveal } from "@/lib/page-effects";
+import { SITE, telHref } from "@/content/site";
 
 export const Route = createRootRoute({
   component: RootComponent,
   notFoundComponent: NotFound,
-  errorComponent: ErrorComp,
 });
 
 function RootComponent() {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  usePageMeta(pathname);
+  useReveal(pathname);
   return (
     <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:text-ink focus:px-4 focus:py-2 focus:rounded"
+      >
+        Skip to content
+      </a>
       <Navbar />
-      <main>
+      <main id="main">
         <Outlet />
       </main>
       <Footer />
+      <MobileBar />
     </>
   );
 }
 
 function NotFound() {
   return (
-    <div className="container-x section-pad text-center">
-      <h1 className="h-display text-section">404</h1>
-      <p className="mt-4 text-[#555]">This page doesn't exist.</p>
-      <a href="/" className="mt-8 inline-block btn btn-primary">Back to home</a>
-    </div>
-  );
-}
-
-function ErrorComp({ reset }: { error: Error; reset: () => void }) {
-  const router = useRouter();
-  return (
-    <div className="container-x section-pad text-center">
-      <h1 className="h-display text-section">Something went wrong</h1>
-      <button
-        onClick={() => {
-          router.invalidate();
-          reset();
-        }}
-        className="mt-8 btn btn-primary"
-      >
-        Try again
-      </button>
-    </div>
+    <section className="band bg-paper">
+      <div className="wrap max-w-2xl">
+        <h1 className="t-hero">This page doesn't exist.</h1>
+        <p className="t-lead mt-6 text-muted">
+          The link may be old or mistyped. Head back to the home page, or call Darryl on{" "}
+          <a href={telHref} className="link-arrow text-body">
+            {SITE.phoneDisplay}
+          </a>
+          .
+        </p>
+        <Link to="/" className="btn btn-ink mt-8">
+          Go to the home page
+        </Link>
+      </div>
+    </section>
   );
 }
