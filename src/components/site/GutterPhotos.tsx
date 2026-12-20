@@ -38,52 +38,64 @@ function useLightbox() {
   return { open, dialog };
 }
 
-function Grid({ label, photos, onOpen }: { label: string; photos: JobPhoto[]; onOpen: (p: JobPhoto) => void }) {
-  return (
-    <div>
-      <h3 className="t-h3 font-semibold flex items-center gap-3">
-        <span className="inline-block rounded-full border-2 border-ink px-3 py-0.5 text-base">{label}</span>
-      </h3>
-      <ul className="mt-5 grid grid-cols-2 lg:grid-cols-5 gap-3 md:gap-4">
-        {photos.map((p) => (
-          <li key={p.src}>
-            <button
-              type="button"
-              onClick={() => onOpen(p)}
-              className="group block w-full text-left"
-              aria-label={`Enlarge photo: ${p.caption}`}
-            >
-              <img
-                src={p.src}
-                alt={p.alt}
-                loading="lazy"
-                width={600}
-                height={750}
-                className="w-full aspect-[4/5] object-cover rounded-[6px] group-hover:opacity-90 transition-opacity"
-              />
-              <span className="block mt-2 text-[0.95rem] text-muted leading-snug">{p.caption}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
+type Tile = JobPhoto & { stage: "Before" | "After" };
+
+/** Before and after shots from different jobs, mixed so they don't read as matched pairs. */
+function mixedTiles(): Tile[] {
+  const b = gutterBefore.map((p) => ({ ...p, stage: "Before" as const }));
+  const a = gutterAfter.map((p) => ({ ...p, stage: "After" as const }));
+  const order: Tile[] = [];
+  const aOrder = [2, 0, 4, 1, 3];
+  for (let i = 0; i < Math.max(b.length, a.length); i++) {
+    if (b[i]) order.push(b[i]);
+    const ai = aOrder[i];
+    if (ai !== undefined && a[ai]) order.push(a[ai]);
+  }
+  return order;
 }
 
 export function BeforeAfter() {
   const { open, dialog } = useLightbox();
+  const tiles = mixedTiles();
   return (
     <section className="band bg-stone" data-reveal>
       <div className="wrap">
-        <h2 className="t-h2 max-w-3xl">Before and after.</h2>
+        <h2 className="t-h2 max-w-3xl">Gutters we've cleared.</h2>
         <p className="mt-5 text-muted measure">
-          Box gutters and rainheads Darryl has cleared on central Wellington commercial buildings. Tap any photo to see
-          it full size.
+          Examples from different central Wellington commercial jobs: some as we found them, some after the clean.
+          They're from different buildings, not matched pairs. Tap any photo to see it full size.
         </p>
-        <div className="mt-12 space-y-12">
-          <Grid label="Before" photos={gutterBefore} onOpen={open} />
-          <Grid label="After" photos={gutterAfter} onOpen={open} />
-        </div>
+        <ul className="mt-10 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-4">
+          {tiles.map((p) => (
+            <li key={p.src}>
+              <button
+                type="button"
+                onClick={() => open(p)}
+                className="group block w-full text-left"
+                aria-label={`Enlarge photo (${p.stage.toLowerCase()} cleaning): ${p.caption}`}
+              >
+                <span className="relative block">
+                  <img
+                    src={p.src}
+                    alt={p.alt}
+                    loading="lazy"
+                    width={600}
+                    height={750}
+                    className="w-full aspect-[4/5] object-cover rounded-[6px] group-hover:opacity-90 transition-opacity"
+                  />
+                  <span
+                    className={`absolute top-2 left-2 rounded-full px-2.5 py-0.5 text-sm font-semibold ${
+                      p.stage === "Before" ? "bg-ink text-white" : "bg-white text-ink"
+                    }`}
+                  >
+                    {p.stage === "Before" ? "Before" : "After"}
+                  </span>
+                </span>
+                <span className="block mt-2 text-[0.95rem] text-muted leading-snug">{p.caption}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
       {dialog}
     </section>
