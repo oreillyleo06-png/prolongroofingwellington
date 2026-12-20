@@ -6,7 +6,7 @@ import FAQ from "@/components/site/FAQ";
 import QuoteForm from "@/components/site/QuoteForm";
 import { gutterFaqs } from "@/content/faqs";
 import { gutterTestimonial } from "@/content/gutter";
-import { BeforeAfter, WhatComesOut } from "@/components/site/GutterPhotos";
+import { GuttersCleared, WhatComesOut } from "@/components/site/GutterPhotos";
 import header1100 from "@/assets/gutter/header-oriental-bay-1100.webp";
 import header640 from "@/assets/gutter/header-oriental-bay-640.webp";
 import { SITE, telHref } from "@/content/site";
@@ -97,7 +97,7 @@ function GutterCleaningPage() {
         </div>
       </section>
 
-      <BeforeAfter />
+      <GuttersCleared />
 
       <WhatComesOut />
 

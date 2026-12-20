@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Phone, X } from "lucide-react";
-import { gutterAfter, gutterBefore, gutterRemoved, type JobPhoto } from "@/content/gutter";
+import { gutterAfter, gutterBefore, gutterJobs, gutterRemoved, type JobPhoto, type Stage } from "@/content/gutter";
 import { SITE, telHref } from "@/content/site";
 
 /** Tap a photo to see it full size. Uses a native <dialog>, so Esc and the back gesture close it. */
@@ -38,52 +38,97 @@ function useLightbox() {
   return { open, dialog };
 }
 
-function Grid({ label, photos, onOpen }: { label: string; photos: JobPhoto[]; onOpen: (p: JobPhoto) => void }) {
+type Tile = JobPhoto & { stage: Stage };
+
+/** Quick pics from different jobs, mixed so they don't read as matched pairs. */
+function mixedTiles(): Tile[] {
+  const b = gutterBefore.map((p) => ({ ...p, stage: "Before" as const }));
+  const a = gutterAfter.map((p) => ({ ...p, stage: "After" as const }));
+  const aOrder = [2, 0, 3, 1];
+  const out: Tile[] = [];
+  for (let i = 0; i < Math.max(b.length, a.length); i++) {
+    if (b[i]) out.push(b[i]);
+    const ai = aOrder[i];
+    if (ai !== undefined && a[ai]) out.push(a[ai]);
+  }
+  return out;
+}
+
+const stageStyle: Record<Stage, string> = {
+  Before: "bg-ink text-white",
+  During: "bg-white text-ink border border-ink",
+  After: "bg-white text-ink",
+};
+
+function PhotoTile({ p, onOpen, step }: { p: Tile; onOpen: (p: JobPhoto) => void; step?: number }) {
   return (
-    <div>
-      <h3 className="t-h3 font-semibold flex items-center gap-3">
-        <span className="inline-block rounded-full border-2 border-ink px-3 py-0.5 text-base">{label}</span>
-      </h3>
-      <ul className="mt-5 grid grid-cols-2 lg:grid-cols-5 gap-3 md:gap-4">
-        {photos.map((p) => (
-          <li key={p.src}>
-            <button
-              type="button"
-              onClick={() => onOpen(p)}
-              className="group block w-full text-left"
-              aria-label={`Enlarge photo: ${p.caption}`}
-            >
-              <img
-                src={p.src}
-                alt={p.alt}
-                loading="lazy"
-                width={600}
-                height={750}
-                className="w-full aspect-[4/5] object-cover rounded-[6px] group-hover:opacity-90 transition-opacity"
-              />
-              <span className="block mt-2 text-[0.95rem] text-muted leading-snug">{p.caption}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <button
+      type="button"
+      onClick={() => onOpen(p)}
+      className="group block w-full text-left"
+      aria-label={`Enlarge photo (${p.stage.toLowerCase()}): ${p.caption}`}
+    >
+      <span className="relative block">
+        <img
+          src={p.src}
+          alt={p.alt}
+          loading="lazy"
+          width={600}
+          height={750}
+          className="w-full aspect-[4/5] object-cover rounded-[6px] group-hover:opacity-90 transition-opacity"
+        />
+        <span className={`absolute top-2 left-2 rounded-full px-2.5 py-0.5 text-sm font-semibold ${stageStyle[p.stage]}`}>
+          {step ? `${step}. ` : ""}
+          {p.stage}
+        </span>
+      </span>
+      <span className="block mt-2 text-[0.95rem] text-muted leading-snug">{p.caption}</span>
+    </button>
   );
 }
 
-export function BeforeAfter() {
+export function GuttersCleared() {
   const { open, dialog } = useLightbox();
+  const tiles = mixedTiles();
   return (
     <section className="band bg-stone" data-reveal>
       <div className="wrap">
-        <h2 className="t-h2 max-w-3xl">Before and after.</h2>
+        <h2 className="t-h2 max-w-3xl">Gutters we've cleared.</h2>
         <p className="mt-5 text-muted measure">
-          Box gutters and rainheads Darryl has cleared on central Wellington commercial buildings. Tap any photo to see
-          it full size.
+          Recent jobs on central Wellington commercial buildings. Tap any photo to see it full size.
         </p>
-        <div className="mt-12 space-y-12">
-          <Grid label="Before" photos={gutterBefore} onOpen={open} />
-          <Grid label="After" photos={gutterAfter} onOpen={open} />
+
+        <h3 className="t-h3 font-semibold mt-12">One job, start to finish</h3>
+        <p className="mt-2 text-muted measure">
+          Different spots on the same roof, photographed as the clean went on.
+        </p>
+        <div className="mt-8 space-y-12">
+          {gutterJobs.map((job) => (
+            <article key={job.title} className="border-t-2 border-ink pt-6">
+              <h4 className="text-lg font-semibold">{job.title}</h4>
+              <p className="mt-1 text-muted">{job.summary}</p>
+              <ol className="mt-5 grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+                {job.steps.map((p, i) => (
+                  <li key={p.src}>
+                    <PhotoTile p={p} onOpen={open} step={i + 1} />
+                  </li>
+                ))}
+              </ol>
+            </article>
+          ))}
         </div>
+
+        <h3 className="t-h3 font-semibold mt-16">More quick pics</h3>
+        <p className="mt-2 text-muted measure">
+          From other jobs, some as we found them and some after the clean. These aren't matched pairs.
+        </p>
+        <ul className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+          {tiles.map((p) => (
+            <li key={p.src}>
+              <PhotoTile p={p} onOpen={open} />
+            </li>
+          ))}
+        </ul>
       </div>
       {dialog}
     </section>
