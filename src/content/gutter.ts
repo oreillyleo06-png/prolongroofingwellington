@@ -113,7 +113,7 @@ export type Job = { title: string; summary: string; steps: JobStep[] };
 /**
  * Same job, start to finish: different spots on the same roof, photographed through the clean.
  * Same building per job: Oriental Bay confirmed from photo landmarks; Te Aro job confirmed by Leo (Dec 2026).
- * They are not same-angle before and after pairs. Don't name the Te Aro building without the owner's okay.
+ * They are not same-angle before and after pairs. Te Aro job is the Street Soundz building; owner okayed naming it (Dec 2026).
  */
 export const gutterJobs: Job[] = [
   {
@@ -151,15 +151,15 @@ export const gutterJobs: Job[] = [
     ],
   },
   {
-    title: "Te Aro: box gutter on a commercial building",
-    summary: "A commercial building in Te Aro, with a long box gutter running behind the parapet.",
+    title: "Street Soundz building, Te Aro: box gutter",
+    summary: "The Street Soundz building in Te Aro, with a long box gutter running behind the parapet.",
     steps: [
       {
         stage: "Before",
         src: mossBefore600,
         full: mossBefore1200,
         caption: "Moss and silt along the box gutter",
-        alt: "Box gutter on a Te Aro commercial building, between a dark steel roof and grey parapet capping, with moss and silt along its length",
+        alt: "Box gutter on the Street Soundz building in Te Aro, between a dark steel roof and grey parapet capping, with moss and silt along its length",
       },
       {
         stage: "During",
