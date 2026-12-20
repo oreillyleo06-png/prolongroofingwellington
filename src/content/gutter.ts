@@ -112,7 +112,8 @@ export type Job = { title: string; summary: string; steps: JobStep[] };
 
 /**
  * Same job, start to finish: different spots on the same roof, photographed through the clean.
- * Leo confirmed each set is from one job (Dec 2026). They are not same-angle before and after pairs.
+ * Same building per job: Oriental Bay confirmed from photo landmarks; Te Aro job confirmed by Leo (Dec 2026).
+ * They are not same-angle before and after pairs. Don't name the Te Aro building without the owner's okay.
  */
 export const gutterJobs: Job[] = [
   {
@@ -150,15 +151,15 @@ export const gutterJobs: Job[] = [
     ],
   },
   {
-    title: "Central city: box gutter",
-    summary: "A central Wellington commercial roof with a long box gutter behind the parapet.",
+    title: "Te Aro: box gutter on a commercial building",
+    summary: "A commercial building in Te Aro, with a long box gutter running behind the parapet.",
     steps: [
       {
         stage: "Before",
         src: mossBefore600,
         full: mossBefore1200,
         caption: "Moss and silt along the box gutter",
-        alt: "Box gutter between a dark steel roof and grey parapet capping, with moss and silt along its length",
+        alt: "Box gutter on a Te Aro commercial building, between a dark steel roof and grey parapet capping, with moss and silt along its length",
       },
       {
         stage: "During",
