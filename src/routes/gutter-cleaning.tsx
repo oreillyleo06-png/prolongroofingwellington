@@ -5,7 +5,10 @@ import GutterDiagram from "@/components/site/GutterDiagram";
 import FAQ from "@/components/site/FAQ";
 import QuoteForm from "@/components/site/QuoteForm";
 import { gutterFaqs } from "@/content/faqs";
-import { gutterPhotos, gutterTestimonial } from "@/content/gutter";
+import { gutterTestimonial } from "@/content/gutter";
+import { BeforeAfter, WhatComesOut } from "@/components/site/GutterPhotos";
+import header1100 from "@/assets/gutter/header-oriental-bay-1100.webp";
+import header640 from "@/assets/gutter/header-oriental-bay-640.webp";
 import { SITE, telHref } from "@/content/site";
 
 export const Route = createFileRoute("/gutter-cleaning")({
@@ -54,6 +57,12 @@ function GutterCleaningPage() {
         crumb="Gutter cleaning"
         title="Gutter cleaning in Wellington."
         sub="Clear gutters keep rain off your walls and out of your ceiling. Book a single clean, or a monthly or quarterly plan, with RANZ-registered roofers."
+        image={{
+          src: header1100,
+          srcSet: `${header640} 640w, ${header1100} 1100w`,
+          alt: "Box gutter along a lichen-covered parapet, with Oriental Bay beach and the Wellington waterfront behind",
+          position: "50% 30%",
+        }}
       >
         <div className="mt-8 flex flex-col sm:flex-row gap-3">
           <a href="#gutter-quote" className="btn btn-white">
@@ -87,6 +96,10 @@ function GutterCleaningPage() {
           </div>
         </div>
       </section>
+
+      <BeforeAfter />
+
+      <WhatComesOut />
 
       <section className="band bg-stone" data-reveal>
         <div className="wrap grid lg:grid-cols-2 gap-12 lg:gap-20">
@@ -149,22 +162,6 @@ function GutterCleaningPage() {
           </div>
         </div>
       </section>
-
-      {gutterPhotos.length > 0 && (
-        <section className="band bg-paper" data-reveal>
-          <div className="wrap">
-            <h2 className="t-h2">Recent gutter jobs.</h2>
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {gutterPhotos.map((p) => (
-                <figure key={p.src}>
-                  <img src={p.src} alt={p.alt} loading="lazy" className="w-full aspect-[4/3] object-cover rounded-[6px]" />
-                  {p.caption && <figcaption className="mt-2 text-muted">{p.caption}</figcaption>}
-                </figure>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
       {gutterTestimonial && (
         <section className="band bg-paper" data-reveal>

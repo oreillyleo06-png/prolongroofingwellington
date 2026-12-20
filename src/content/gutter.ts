@@ -1,16 +1,133 @@
 // Darryl's gutter cleaning photos and testimonial.
-// Sections that use these only appear on the site once they're filled in.
+// Sections that use these only appear on the site when they're filled in.
+// All photos are from central Wellington commercial buildings (confirmed by Leo, Dec 2026).
+
+import boxBefore600 from "@/assets/gutter/box-gutter-before-600.webp";
+import boxBefore1200 from "@/assets/gutter/box-gutter-before-1200.webp";
+import outletBefore600 from "@/assets/gutter/outlet-before-600.webp";
+import outletBefore1200 from "@/assets/gutter/outlet-before-1200.webp";
+import rainheadBefore600 from "@/assets/gutter/rainhead-before-600.webp";
+import rainheadBefore1200 from "@/assets/gutter/rainhead-before-1200.webp";
+import streetBefore600 from "@/assets/gutter/rainhead-street-before-600.webp";
+import streetBefore1200 from "@/assets/gutter/rainhead-street-before-1200.webp";
+import mossBefore600 from "@/assets/gutter/box-gutter-moss-before-600.webp";
+import mossBefore1200 from "@/assets/gutter/box-gutter-moss-before-1200.webp";
+
+import boxAfter600 from "@/assets/gutter/box-gutter-after-600.webp";
+import boxAfter1200 from "@/assets/gutter/box-gutter-after-1200.webp";
+import outletAfter600 from "@/assets/gutter/outlet-after-600.webp";
+import outletAfter1200 from "@/assets/gutter/outlet-after-1200.webp";
+import whiteAfter600 from "@/assets/gutter/rainhead-white-after-600.webp";
+import whiteAfter1200 from "@/assets/gutter/rainhead-white-after-1200.webp";
+import cleanAfter600 from "@/assets/gutter/box-gutter-clean-after-600.webp";
+import cleanAfter1200 from "@/assets/gutter/box-gutter-clean-after-1200.webp";
+import clearAfter600 from "@/assets/gutter/outlet-clear-after-600.webp";
+import clearAfter1200 from "@/assets/gutter/outlet-clear-after-1200.webp";
+
+import silt600 from "@/assets/gutter/silt-removed-600.webp";
+import silt1200 from "@/assets/gutter/silt-removed-1200.webp";
+import bag600 from "@/assets/gutter/debris-bag-600.webp";
+import bag1200 from "@/assets/gutter/debris-bag-1200.webp";
 
 export type JobPhoto = {
-  /** Import the image at the top of this file, e.g. import before1 from "@/assets/gutter/before-1.webp" */
+  /** Small version for the grid. */
   src: string;
-  /** Describe what the photo shows, for screen readers and Google Images. */
+  /** Large version shown when the photo is tapped. */
+  full: string;
+  /** What the photo shows, for screen readers and Google Images. */
   alt: string;
-  caption?: string;
+  caption: string;
 };
 
-// TODO (Darryl's photos): add them here once they arrive.
-export const gutterPhotos: JobPhoto[] = [];
+export const gutterBefore: JobPhoto[] = [
+  {
+    src: boxBefore600,
+    full: boxBefore1200,
+    caption: "Moss and silt along a box gutter",
+    alt: "Box gutter beside a parapet wall, lined with green moss and wet silt, before cleaning",
+  },
+  {
+    src: outletBefore600,
+    full: outletBefore1200,
+    caption: "Outlet choked with moss and debris",
+    alt: "Square gutter outlet covered in moss, dirt and plant debris around the downpipe hole",
+  },
+  {
+    src: streetBefore600,
+    full: streetBefore1200,
+    caption: "Rainhead clogged with moss and rust",
+    alt: "Octagonal rainwater head above a central Wellington street, clogged with moss, rust and debris",
+  },
+  {
+    src: mossBefore600,
+    full: mossBefore1200,
+    caption: "Moss creeping along the gutter bed",
+    alt: "Box gutter between a steel roof and parapet with moss and silt along its length",
+  },
+  {
+    src: rainheadBefore600,
+    full: rainheadBefore1200,
+    caption: "Stained, part-blocked outlet",
+    alt: "Small rainwater outlet in a box gutter, stained with moss and grime next to a brick wall",
+  },
+];
+
+export const gutterAfter: JobPhoto[] = [
+  {
+    src: boxAfter600,
+    full: boxAfter1200,
+    caption: "Box gutter cleared end to end",
+    alt: "Clean, empty steel box gutter running along a roof edge after cleaning",
+  },
+  {
+    src: outletAfter600,
+    full: outletAfter1200,
+    caption: "Outlet clear, water runs straight down",
+    alt: "Clean gutter outlet with a clear downpipe hole after cleaning",
+  },
+  {
+    src: whiteAfter600,
+    full: whiteAfter1200,
+    caption: "Rainhead cleared and flowing",
+    alt: "Clean white rainwater head with a clear downpipe opening after cleaning",
+  },
+  {
+    src: cleanAfter600,
+    full: cleanAfter1200,
+    caption: "Clean gutter bed, nothing to hold water",
+    alt: "Close view along a clean steel box gutter after cleaning",
+  },
+  {
+    src: clearAfter600,
+    full: clearAfter1200,
+    caption: "Outlet cleared at the gutter end",
+    alt: "Cleared gutter outlet with an open downpipe hole at the end of a run of spouting",
+  },
+];
+
+export type RemovedPhoto = JobPhoto & { headline: string; warning: string };
+
+/** What came out of the gutters, with a warning caption aimed at building owners and managers. */
+export const gutterRemoved: RemovedPhoto[] = [
+  {
+    src: silt600,
+    full: silt1200,
+    alt: "Plastic tub filled to the brim with silt and roots, dug out of box gutters on a central Wellington building",
+    caption: "Silt dug out of box gutters on a central Wellington building",
+    headline: "This silt came out of the box gutters on a central Wellington building.",
+    warning:
+      "Silt holds water against the gutter and creeps into the outlets. When the next downpour can't drain, box gutters overflow inside, into ceilings, stock and tenants' spaces.",
+  },
+  {
+    src: bag600,
+    full: bag1200,
+    alt: "Paper bag full of leaves, twigs and food wrappers cleared from a central Wellington commercial roof",
+    caption: "Leaves and rubbish cleared off a central Wellington commercial roof",
+    headline: "Leaves, twigs and wind-blown rubbish, off a central Wellington commercial roof.",
+    warning:
+      "In the CBD, the wind delivers rubbish to your roof whether there are trees nearby or not. One wrapper over an outlet is enough to back a gutter up.",
+  },
+];
 
 export type Testimonial = { quote: string; name: string; suburb?: string };
 
