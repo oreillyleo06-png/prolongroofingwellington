@@ -24,6 +24,17 @@ import cleanAfter1200 from "@/assets/gutter/box-gutter-clean-after-1200.webp";
 import clearAfter600 from "@/assets/gutter/outlet-clear-after-600.webp";
 import clearAfter1200 from "@/assets/gutter/outlet-clear-after-1200.webp";
 
+import j1Before600 from "@/assets/gutter/job1-before-box-gutter-600.webp";
+import j1Before1200 from "@/assets/gutter/job1-before-box-gutter-1200.webp";
+import j1During600 from "@/assets/gutter/job1-during-spouting-600.webp";
+import j1During1200 from "@/assets/gutter/job1-during-spouting-1200.webp";
+import j1After600 from "@/assets/gutter/job1-after-box-gutter-600.webp";
+import j1After1200 from "@/assets/gutter/job1-after-box-gutter-1200.webp";
+import j2During600 from "@/assets/gutter/job2-during-blower-600.webp";
+import j2During1200 from "@/assets/gutter/job2-during-blower-1200.webp";
+import j2After600 from "@/assets/gutter/job2-after-gutter-600.webp";
+import j2After1200 from "@/assets/gutter/job2-after-gutter-1200.webp";
+
 import silt600 from "@/assets/gutter/silt-removed-600.webp";
 import silt1200 from "@/assets/gutter/silt-removed-1200.webp";
 import bag600 from "@/assets/gutter/debris-bag-600.webp";
@@ -58,12 +69,7 @@ export const gutterBefore: JobPhoto[] = [
     caption: "Rainhead clogged with moss and rust",
     alt: "Octagonal rainwater head above a central Wellington street, clogged with moss, rust and debris",
   },
-  {
-    src: mossBefore600,
-    full: mossBefore1200,
-    caption: "Moss creeping along the gutter bed",
-    alt: "Box gutter between a steel roof and parapet with moss and silt along its length",
-  },
+
   {
     src: rainheadBefore600,
     full: rainheadBefore1200,
@@ -97,11 +103,78 @@ export const gutterAfter: JobPhoto[] = [
     caption: "Clean gutter bed, nothing to hold water",
     alt: "Close view along a clean steel box gutter after cleaning",
   },
+
+];
+
+export type Stage = "Before" | "During" | "After";
+export type JobStep = JobPhoto & { stage: Stage };
+export type Job = { title: string; summary: string; steps: JobStep[] };
+
+/**
+ * Same job, start to finish: different spots on the same roof, photographed through the clean.
+ * Leo confirmed each set is from one job (Dec 2026). They are not same-angle before and after pairs.
+ */
+export const gutterJobs: Job[] = [
   {
-    src: clearAfter600,
-    full: clearAfter1200,
-    caption: "Outlet cleared at the gutter end",
-    alt: "Cleared gutter outlet with an open downpipe hole at the end of a run of spouting",
+    title: "Oriental Bay: box gutters and spouting",
+    summary: "A building above Oriental Bay, with box gutters behind the parapet and spouting over a rooftop deck.",
+    steps: [
+      {
+        stage: "Before",
+        src: j1Before600,
+        full: j1Before1200,
+        caption: "Silt and grime along the box gutter",
+        alt: "Box gutter between a steel roof and a lichen-covered parapet, with silt along the bottom, Oriental Bay",
+      },
+      {
+        stage: "During",
+        src: j1During600,
+        full: j1During1200,
+        caption: "Debris cleared out of the spouting, ready to bag up",
+        alt: "Piles of leaves and debris cleared out of spouting onto a rooftop deck, with a ladder against the roof edge",
+      },
+      {
+        stage: "After",
+        src: clearAfter600,
+        full: clearAfter1200,
+        caption: "Outlet cleared at the end of the spouting",
+        alt: "Cleared gutter outlet with an open downpipe hole above the rooftop deck",
+      },
+      {
+        stage: "After",
+        src: j1After600,
+        full: j1After1200,
+        caption: "Box gutter cleared beside the parapet",
+        alt: "Cleared box gutter running between a dark steel roof and a painted parapet",
+      },
+    ],
+  },
+  {
+    title: "Central city: box gutter",
+    summary: "A central Wellington commercial roof with a long box gutter behind the parapet.",
+    steps: [
+      {
+        stage: "Before",
+        src: mossBefore600,
+        full: mossBefore1200,
+        caption: "Moss and silt along the box gutter",
+        alt: "Box gutter between a dark steel roof and grey parapet capping, with moss and silt along its length",
+      },
+      {
+        stage: "During",
+        src: j2During600,
+        full: j2During1200,
+        caption: "Blowing out loose debris",
+        alt: "Leaf blower sitting in the box gutter part-way through cleaning",
+      },
+      {
+        stage: "After",
+        src: j2After600,
+        full: j2After1200,
+        caption: "Gutter cleared and draining",
+        alt: "Box gutter after cleaning, cleared along its length beside the parapet",
+      },
+    ],
   },
 ];
 
