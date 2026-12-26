@@ -26,8 +26,8 @@ export default function Hero() {
         <div className="max-w-[36rem]">
           <h1 className="t-hero">Roofs built for Wellington weather.</h1>
           <p className="t-lead mt-6 text-mist">
-            Re-roofing, leak repairs, new roofs and gutter cleaning from RANZ-registered roofers based near the Basin
-            Reserve.
+            Re-roofing, leak repairs, new roofs and gutter cleaning from RANZ-registered roofers serving the whole of
+            Wellington.
           </p>
           <p className="mt-4 text-lg font-semibold">Our pledge on every job: no leaks.</p>
 

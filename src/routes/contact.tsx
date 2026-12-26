@@ -28,16 +28,8 @@ function ContactPage() {
             </a>
             <dl className="mt-12 space-y-6">
               <div>
-                <dt className="font-semibold">Where we're based</dt>
-                <dd className="text-muted mt-1">Near the Basin Reserve, Mount Cook. Working across Wellington.</dd>
-              </div>
-              <div>
-                <dt className="font-semibold">Postal address</dt>
-                <dd className="text-muted mt-1">
-                  {SITE.postal.street}
-                  <br />
-                  {SITE.postal.locality} {SITE.postal.postcode}
-                </dd>
+                <dt className="font-semibold">Where we work</dt>
+                <dd className="text-muted mt-1">The whole of Wellington.</dd>
               </div>
               <div>
                 <dt className="font-semibold">Reply time</dt>

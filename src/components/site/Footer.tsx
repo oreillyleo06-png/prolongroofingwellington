@@ -11,7 +11,7 @@ export default function Footer() {
         <div>
           <img src={logo} alt="Prolong Roofing" width={166} height={45} className="h-11 w-auto" loading="lazy" />
           <p className="mt-5 text-mist max-w-xs">
-            Wellington roofers based near the Basin Reserve. Registered members of the Roofing Association of New Zealand.
+            Roofers serving the whole of Wellington. Registered members of the Roofing Association of New Zealand.
           </p>
           <p className="mt-3 font-semibold">Our pledge: no leaks.</p>
         </div>
@@ -31,9 +31,7 @@ export default function Footer() {
           <p className="text-mist">
             <a href={telHref} className="text-white font-semibold text-lg hover:underline">{SITE.phoneDisplay}</a>
             <br />
-            {SITE.postal.street}
-            <br />
-            {SITE.postal.locality} {SITE.postal.postcode}
+            Serving {SITE.serviceArea}
           </p>
           <Link to="/contact" className="btn btn-white mt-5">Get a free quote</Link>
         </div>

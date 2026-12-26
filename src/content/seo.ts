@@ -16,7 +16,7 @@ export const pages: PageMeta[] = [
     path: "/",
     title: "Wellington Roofing & Gutter Cleaning | Prolong Roofing",
     description:
-      "RANZ-registered Wellington roofers for re-roofing, roof repairs, new roofs and gutter cleaning. Based near the Basin Reserve. Free quotes on (04) 803 3359.",
+      "RANZ-registered Wellington roofers for re-roofing, roof repairs, new roofs and gutter cleaning across the whole of Wellington. Free quotes on (04) 803 3359.",
   },
   {
     path: "/gutter-cleaning",
@@ -36,7 +36,7 @@ export const pages: PageMeta[] = [
     path: "/about",
     title: "About Prolong Roofing | RANZ-Registered Roofers in Wellington",
     description:
-      "A small, qualified Wellington roofing crew based near the Basin Reserve. Honest pricing, no hidden costs, and our pledge on every job: no leaks.",
+      "A small, qualified roofing crew serving the whole of Wellington. Honest pricing, no hidden costs, and our pledge on every job: no leaks.",
     crumb: "About",
   },
   {
@@ -84,16 +84,17 @@ function businessSchema() {
     priceRange: "$$",
     slogan: "Our pledge: no leaks",
     description:
-      "Wellington roofing company offering re-roofing, roof repairs, new roofs, gutter cleaning, spouting and guttering, cladding and flat roofs. RANZ registered, based near the Basin Reserve.",
+      "Wellington roofing company offering re-roofing, roof repairs, new roofs, gutter cleaning, spouting and guttering, cladding and flat roofs. RANZ registered, serving the whole of Wellington.",
     address: {
       "@type": "PostalAddress",
-      streetAddress: SITE.postal.street,
-      addressLocality: SITE.postal.locality,
-      addressRegion: SITE.postal.region,
-      postalCode: SITE.postal.postcode,
-      addressCountry: SITE.postal.country,
+      addressLocality: SITE.locality,
+      addressRegion: SITE.region,
+      addressCountry: SITE.country,
     },
-    areaServed: SITE.areaServed.map((name) => ({ "@type": "City", name })),
+    areaServed: [
+      { "@type": "AdministrativeArea", name: "Wellington Region" },
+      ...SITE.areaServed.map((name) => ({ "@type": "City", name })),
+    ],
     memberOf: { "@type": "Organization", name: "Roofing Association of New Zealand (RANZ)" },
     knowsAbout: ["Re-roofing", "Roof repairs", "Gutter cleaning", "Spouting and guttering", "Cladding", "Flat roofs"],
     hasOfferCatalog: {

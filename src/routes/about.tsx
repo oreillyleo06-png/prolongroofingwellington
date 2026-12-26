@@ -15,7 +15,7 @@ function AboutPage() {
       <PageHeader
         crumb="About"
         title="Roofing done right, in Wellington."
-        sub="We're a small, qualified crew based near the Basin Reserve. We roof for real Wellington conditions (wind, rain and salt air) and we don't cut corners."
+        sub="We're a small, qualified crew serving the whole of Wellington. We roof for real Wellington conditions (wind, rain and salt air) and we don't cut corners."
       />
       <WhyChooseUs />
       <Process />

@@ -8,14 +8,12 @@ export const SITE = {
   owner: "Darryl",
   phone: "+6448033359",
   phoneDisplay: "(04) 803 3359",
-  postal: {
-    street: "PO Box 27573, Mount Cook",
-    locality: "Wellington",
-    postcode: "6021",
-    region: "Wellington",
-    country: "NZ",
-  },
-  // TODO (Darryl): confirm the suburbs and areas covered for roofing and gutter cleaning.
+  // No street or postal address shown anywhere (Darryl's request, Dec 2026). Service area only.
+  serviceArea: "the whole of Wellington",
+  locality: "Wellington",
+  region: "Wellington",
+  country: "NZ",
+  // Darryl: "whole of Wellington" (Dec 2026).
   areaServed: ["Wellington"],
   pledge: "No leaks",
 } as const;

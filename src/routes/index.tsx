@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Hero from "@/components/site/Hero";
+import ProjectBand from "@/components/site/ProjectBand";
 import { ServicesList, GutterFeature } from "@/components/site/HomeSections";
 import WhyChooseUs from "@/components/site/WhyChooseUs";
 import Process from "@/components/site/Process";
@@ -16,6 +17,7 @@ function Index() {
   return (
     <>
       <Hero />
+      <ProjectBand />
       <ServicesList />
       <GutterFeature />
       <WhyChooseUs />
