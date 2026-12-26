@@ -33,6 +33,13 @@ export const pages: PageMeta[] = [
     crumb: "Services",
   },
   {
+    path: "/our-work",
+    title: "Our Work | Roofing & Cladding Projects in Wellington | Prolong Roofing",
+    description:
+      "Photos of recent re-roofs, new roofs and cladding by Prolong Roofing across Wellington, from homes and schools to commercial units in Porirua.",
+    crumb: "Our work",
+  },
+  {
     path: "/about",
     title: "About Prolong Roofing | RANZ-Registered Roofers in Wellington",
     description:

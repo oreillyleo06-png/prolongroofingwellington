@@ -5,6 +5,7 @@ import { ServicesList, GutterFeature } from "@/components/site/HomeSections";
 import WhyChooseUs from "@/components/site/WhyChooseUs";
 import Process from "@/components/site/Process";
 import Testimonials from "@/components/site/Testimonials";
+import RecentWork from "@/components/site/RecentWork";
 import FAQ from "@/components/site/FAQ";
 import CTABanner from "@/components/site/CTABanner";
 import { gutterFaqs, roofFaqs } from "@/content/faqs";
@@ -22,6 +23,7 @@ function Index() {
       <GutterFeature />
       <WhyChooseUs />
       <Process />
+      <RecentWork />
       <Testimonials />
       <FAQ
         title="Common questions."

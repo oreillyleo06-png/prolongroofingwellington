@@ -6,6 +6,7 @@ import { SITE, telHref } from "@/content/site";
 
 const links = [
   { to: "/services", label: "Services" },
+  { to: "/our-work", label: "Our work" },
   { to: "/gutter-cleaning", label: "Gutter cleaning" },
   { to: "/about", label: "About" },
   { to: "/faq", label: "FAQ" },

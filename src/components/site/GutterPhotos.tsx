@@ -4,7 +4,7 @@ import { gutterAfter, gutterBefore, gutterJobs, gutterRemoved, type JobPhoto, ty
 import { SITE, telHref } from "@/content/site";
 
 /** Tap a photo to see it full size. Uses a native <dialog>, so Esc and the back gesture close it. */
-function useLightbox() {
+export function useLightbox() {
   const ref = useRef<HTMLDialogElement>(null);
   const [photo, setPhoto] = useState<JobPhoto | null>(null);
   const open = (p: JobPhoto) => {

@@ -22,6 +22,7 @@ export default function Footer() {
             <li><Link to="/services" hash="roof-repairs" className="hover:text-white">Roof repairs and leaks</Link></li>
             <li><Link to="/gutter-cleaning" className="hover:text-white">Gutter cleaning</Link></li>
             <li><Link to="/services" hash="spouting-guttering" className="hover:text-white">Spouting and guttering</Link></li>
+            <li><Link to="/our-work" className="hover:text-white">Our work</Link></li>
             <li><Link to="/faq" className="hover:text-white">FAQ</Link></li>
             <li><Link to="/about" className="hover:text-white">About</Link></li>
           </ul>
