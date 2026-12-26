@@ -2,6 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import PageHeader from "@/components/site/PageHeader";
 import CTABanner from "@/components/site/CTABanner";
 import { services } from "@/content/services";
+import { projects } from "@/content/projects";
+import ProjectBlock from "@/components/site/ProjectBlock";
 
 export const Route = createFileRoute("/services")({
   component: ServicesPage,
@@ -51,6 +53,11 @@ function ServicesPage() {
                       Get a quote for {s.title.toLowerCase()}
                     </Link>
                   )}
+                  {projects
+                    .filter((p) => p.serviceId === s.id)
+                    .map((p) => (
+                      <ProjectBlock key={p.id} project={p} />
+                    ))}
                 </div>
               </article>
             ))}

@@ -31,6 +31,7 @@ export const services: Service[] = [
     short: "The right materials, profile and colour for a new build in Wellington's climate.",
     body: [
       "Building a new home? We help you choose the materials, profile and colour that suit the design and stand up to Wellington's weather, with transparent pricing from day one.",
+      "We also roof commercial and multi-unit builds, like the Porirua unit development below.",
     ],
   },
   {
