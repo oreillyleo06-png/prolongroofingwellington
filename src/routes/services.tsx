@@ -44,6 +44,11 @@ function ServicesPage() {
                   {s.body.map((p) => (
                     <p key={p}>{p}</p>
                   ))}
+                  {s.related && (
+                    <a href={s.related.href} className="link-arrow text-body block">
+                      {s.related.label}
+                    </a>
+                  )}
                   {s.href ? (
                     <Link to={s.href} className="link-arrow text-body inline-block">
                       More about gutter cleaning

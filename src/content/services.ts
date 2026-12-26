@@ -4,6 +4,8 @@ export type Service = {
   short: string;
   body: string[];
   href?: string;
+  /** Optional link shown under the body, e.g. to a project elsewhere on the page. */
+  related?: { label: string; href: string };
 };
 
 export const services: Service[] = [
@@ -31,7 +33,7 @@ export const services: Service[] = [
     short: "The right materials, profile and colour for a new build in Wellington's climate.",
     body: [
       "Building a new home? We help you choose the materials, profile and colour that suit the design and stand up to Wellington's weather, with transparent pricing from day one.",
-      "We also roof commercial and multi-unit builds, like the Porirua unit development below.",
+      "We also roof commercial and multi-unit builds, like the Porirua unit development below, where we did the roofing and the cladding.",
     ],
   },
   {
@@ -58,6 +60,7 @@ export const services: Service[] = [
     body: [
       "External cladding that performs and looks good. We work with homeowners and property developers to deliver durable, tidy results.",
     ],
+    related: { label: "See our cladding on the Porirua commercial units", href: "#project-porirua-commercial-units" },
   },
   {
     id: "flat-roofs",

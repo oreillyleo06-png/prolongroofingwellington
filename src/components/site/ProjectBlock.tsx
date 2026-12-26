@@ -42,7 +42,7 @@ export default function ProjectBlock({ project }: { project: Project }) {
   const [main, ...rest] = project.photos;
   const heading = `${project.title}, ${project.location}`;
   return (
-    <div className="mt-8 rounded-[8px] bg-stone p-5 md:p-7">
+    <div id={`project-${project.id}`} className="mt-8 rounded-[8px] bg-stone p-5 md:p-7 scroll-mt-24">
       <p className="text-sm font-semibold text-muted">Recent project</p>
       <h3 className="t-h3 font-semibold mt-1">{heading}</h3>
       <p className="mt-2 text-muted">{project.summary}</p>
